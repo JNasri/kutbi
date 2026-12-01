@@ -1,0 +1,81 @@
+.profile-section {
+  --profile-nav-height: 5.5rem;
+  --profile-heading-height: 80px;
+  --profile-sticky-top: min(
+    calc(var(--profile-nav-height) + var(--profile-heading-height) + 8px),
+    calc(100svh - var(--profile-sheet-height, calc(66.70224vw + 64px)) - 16px)
+  );
+  position: relative;
+  isolation: isolate;
+  background: var(--page);
+  border-block-start: 1px solid var(--line);
+  scroll-margin-top: 20px;
+}
+.profile-heading {
+  position: sticky;
+  top: var(--profile-nav-height);
+  z-index: 20;
+  height: var(--profile-heading-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-inline: var(--pad);
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  background: var(--page);
+}
+.profile-heading h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; }
+:root[lang="ar"] .profile-heading h2 { letter-spacing: 0; }
+.profile-edition { text-align: end; }
+.profile-edition > span { display: flex; align-items: center; justify-content: flex-end; gap: 10px; font-size: 11px; font-weight: 700; }
+.profile-edition bdi { color: var(--muted); font-size: 10px; font-weight: 500; }
+.profile-edition p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+.profile-stack { position: relative; padding-bottom: 24px; }
+.profile-sheet {
+  --stack-progress: 0;
+  position: sticky;
+  top: calc(var(--profile-sticky-top) + var(--profile-order) * 6px);
+  z-index: calc(var(--profile-order) + 1);
+  overflow: clip;
+  width: 100%;
+  margin: 0;
+  border-radius: calc(var(--stack-progress) * 16px);
+  background: #0c0b09;
+  box-shadow: 0 -12px 45px #0003;
+  transform-origin: center top;
+  transform: scale(calc(1 - var(--stack-progress) * .035));
+  filter: brightness(calc(1 - var(--stack-progress) * .18));
+  will-change: transform;
+}
+.profile-sheet + .profile-sheet { margin-top: clamp(32px, 10svh, 110px); }
+.profile-media { position: relative; aspect-ratio: 224.88 / 150; background: #0c0b09; contain: paint; }
+.profile-media > img { display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .55s ease; }
+.profile-media > img.is-ready { opacity: 1; }
+.profile-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; color: #e8dfc7; text-align: center; }
+.profile-placeholder .logo-mark { width: 48px; height: 62px; object-fit: contain; }
+.profile-placeholder .loading-spinner { width: 22px; height: 22px; border-color: #3b3426; border-top-color: #cfb66f; }
+.profile-placeholder p { margin: 0; font-size: 12px; }
+.profile-sheet-caption { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px var(--pad); border-top: 1px solid var(--line); background: var(--page); color: var(--text); }
+.profile-sheet-caption h3 { margin: 0; font-size: clamp(14px, 1.3vw, 18px); font-weight: 500; line-height: 1.45; }
+.profile-sheet-caption > span { flex-shrink: 0; font: 600 11px/1.5 Manrope, sans-serif; letter-spacing: .08em; }
+.profile-sheet-caption i { font-style: normal; font-size: 10px; font-weight: 400; color: var(--muted); }
+.profile-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 1050px) {
+  .profile-section { --profile-nav-height: 5.25rem; }
+}
+@media (max-width: 700px) {
+  .profile-section { --profile-nav-height: 5rem; --profile-heading-height: 76px; }
+  .profile-heading { gap: 20px; padding-inline: 16px; }
+  .profile-heading h2 { font-size: 14px; }
+  .profile-edition > span { font-size: 10px; gap: 8px; }
+  .profile-edition p { font-size: 9px; }
+  .profile-sheet-caption { padding-inline: 16px; gap: 14px; }
+  .profile-sheet-caption h3 { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-heading, .profile-sheet { position: relative; top: auto; }
+  .profile-sheet { transform: none; filter: none; border-radius: 0; box-shadow: none; will-change: auto; }
+  .profile-sheet + .profile-sheet { margin-top: 24px; }
+  .profile-media > img { transition: none; }
+}

@@ -22,6 +22,10 @@ This is also one of my first monolithic applications: the public website and adm
 
 ## What it includes
 
+Public language defaults use Cloudflare's `CF-IPCountry` header: Saudi Arabia (`SA`) starts in Arabic; every other/unknown country starts in English. The server inserts this hint into the initial HTML, so there is no additional IP lookup or startup API request. A manual language selection is remembered in browser local storage and takes precedence. Local Vite development has no country header and defaults to English.
+
+Production setup: the domain must be **Proxied** (orange cloud) through Cloudflare with **Network → IP Geolocation** enabled, and Cranl must forward `CF-IPCountry` to the app. DNS hosting alone does not provide the header. Country-specific HTML is `private, no-store`; do not override this with a blanket HTML cache rule. This header controls presentation only, never access permissions. Run `node --import tsx --test server/publicPage.test.ts` to check country routing and cache isolation.
+
 - **Bilingual experience:** Arabic and English content, with layouts that adapt between right-to-left and left-to-right.
 - **Responsive design:** Desktop and mobile navigation, light and dark themes, and the company's green-and-gold visual identity.
 - **Services and fleet:** Umrah visa requests, hospitality, transportation, and vehicle information.

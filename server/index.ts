@@ -1,6 +1,6 @@
 import "dotenv/config";
 import path from "node:path";
-import { mkdir, unlink } from "node:fs/promises";
+import { mkdir, readFile, unlink } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import express, {
   type NextFunction,
@@ -18,6 +18,7 @@ import { initializeDatabase, pool } from "./db.js";
 import { blogSchema, loginSchema } from "./validation.js";
 import { deleteFileFromS3, uploadFilesToS3 } from "./scripts/uploadFileToS3.js";
 import { createCatalogRouter } from './catalog.js';
+import { createPublicPageHandler } from './publicPage.js';
 
 const app = express();
 const port = Number(process.env.PORT ?? 3001);
@@ -503,7 +504,10 @@ app.use('/api', createCatalogRouter(pool));
 if (isProduction) {
   const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
   const distPath = path.resolve(currentDirectory, "..", "dist");
+  const publicPage = createPublicPageHandler(await readFile(path.join(distPath, 'index.html'), 'utf8'));
+  app.get(['/', '/index.html'], publicPage);
   app.use(express.static(distPath, {
+    index: false,
     setHeaders(response, filePath) {
       if (filePath.startsWith(path.join(distPath, 'assets') + path.sep)) {
         response.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
@@ -512,9 +516,7 @@ if (isProduction) {
       }
     },
   }));
-  app.get(/.*/, (_request, response) =>
-    response.sendFile(path.join(distPath, "index.html")),
-  );
+  app.get(/.*/, publicPage);
 }
 
 app.use(

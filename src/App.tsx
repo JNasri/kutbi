@@ -8,6 +8,7 @@ import type { PlannerMode } from './components/TripPlanner';
 import { preloadHeroPosts, preloadPublishedPosts } from './lib/blogs';
 import LoadingScreen from './components/LoadingScreen';
 import ImageReadyPage from './components/ImageReadyPage';
+import { getInitialLanguage, rememberLanguage } from './lib/visitorLanguage';
 
 const Hero = lazy(() => import('./components/Hero'));
 const AboutUs = lazy(() => import('./components/AboutUs'));
@@ -28,10 +29,14 @@ if (typeof window !== 'undefined') {
 }
 
 function MarketingSite() {
-  const [language, setLanguage] = useState<Language>('ar');
+  const [language, updateLanguage] = useState<Language>(getInitialLanguage);
+  const setLanguage = useCallback((value: Language) => {
+    rememberLanguage(value);
+    updateLanguage(value);
+  }, []);
   const [theme, setTheme] = useState<Theme>(() => {
-    const savedTheme = window.localStorage.getItem('alkutbi-theme');
-    return savedTheme === 'dark' ? 'dark' : 'light';
+    try { return window.localStorage.getItem('alkutbi-theme') === 'dark' ? 'dark' : 'light'; }
+    catch { return 'light'; }
   });
   const location = useLocation();
   const navigate = useNavigate();
@@ -53,7 +58,7 @@ function MarketingSite() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
-    window.localStorage.setItem('alkutbi-theme', theme);
+    try { window.localStorage.setItem('alkutbi-theme', theme); } catch { /* Storage may be disabled. */ }
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f7f3e8' : '#03110a');
   }, [theme]);
 
@@ -91,7 +96,7 @@ function MarketingSite() {
       <main>
         <Suspense key={location.pathname} fallback={<LoadingScreen label={language === 'ar' ? 'جارٍ التحميل…' : 'Loading…'} />}>
         <Routes>
-          <Route index element={<div className="routed-page home-page"><Hero copy={copy.hero} language={language} onSelectPlannerMode={changePlannerMode} /><AboutUs copy={copy.about} /></div>} />
+          <Route index element={<div className="routed-page home-page"><Hero copy={copy.hero} language={language} onSelectPlannerMode={changePlannerMode} /><AboutUs copy={copy.about} language={language} /></div>} />
           <Route path="services" element={<ImageReadyPage key={theme} language={language}><div className="routed-page"><Services copy={copy.services} theme={theme} /><UmrahVisa copy={copy.visa} /><Transport copy={copy.transport} /></div></ImageReadyPage>} />
           <Route path="trips" element={<TripsPage language={language} mode={plannerMode} onModeChange={changePlannerMode} />} />
           <Route path="contact" element={<div className="routed-page"><TestimonialsContact copy={copy.testimonialsContact} /></div>} />
