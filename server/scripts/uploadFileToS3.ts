@@ -1,14 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { DeleteObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
 import { storage, storageConfig } from '../storage.js';
-import { optimizeImage } from '../imageOptimization.js';
-
-const imageExtensions = new Map([
-  ['image/jpeg', '.jpg'],
-  ['image/png', '.png'],
-  ['image/webp', '.webp'],
-  ['image/avif', '.avif'],
-]);
+import { prepareOriginalImage } from '../originalImage.js';
 
 export function createPublicUrl(key: string) {
   const encodedKey = key.split('/').map(encodeURIComponent).join('/');
@@ -35,17 +28,14 @@ export function objectKeyFromPublicUrl(value: string) {
 }
 
 export async function uploadFileToS3(file: Express.Multer.File) {
-  const extension = imageExtensions.get(file.mimetype);
-  if (!extension) throw new Error('Unsupported journal image type.');
-
-  const optimized = await optimizeImage(file.buffer);
-  const key = `${storageConfig.prefix}/${Date.now()}-${randomUUID()}.webp`;
+  const original = await prepareOriginalImage(file.buffer, file.mimetype);
+  const key = `${storageConfig.prefix}/${Date.now()}-${randomUUID()}${original.extension}`;
   await storage.send(new PutObjectCommand({
     Bucket: storageConfig.bucket,
     Key: key,
-    Body: optimized,
-    ContentType: 'image/webp',
-    CacheControl: 'public, max-age=31536000, immutable',
+    Body: original.body,
+    ContentType: original.contentType,
+    CacheControl: 'public, max-age=31536000, immutable, no-transform',
   }));
 
   return createPublicUrl(key);

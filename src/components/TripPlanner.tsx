@@ -307,8 +307,6 @@ export default function TripPlanner({
                   className="package-card-artwork"
                   src={packageItem.image}
                   alt={packageItem.name}
-                  width={1254}
-                  height={1254}
                   loading="lazy"
                   decoding="async"
                 />

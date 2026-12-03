@@ -22,13 +22,17 @@ export default function SeasonalOffers({ copy, offers }: { copy: OffersCopy; off
       <div className="offers-grid content-wrap">
         {(offers ?? copy.offers).map((offer, index) => (
           <article
-            className={`offer-card offer-card-${index + 1}`}
+            className={`offer-card offer-card-${index + 1}${offer.image_url && offer.image_layout !== 'atlas' ? ' offer-card-full-image' : ''}`}
             key={offer.id ?? offer.title}
             style={
               { "--offer-position": offerPositions[index] } as CSSProperties
             }
           >
-            <div className="offer-card-image" aria-hidden="true" style={offer.image_url ? { backgroundImage: `url(${JSON.stringify(offer.image_url)})`, backgroundSize: offer.image_layout === 'atlas' ? '400% 300%' : 'cover', backgroundPosition: `${offer.image_x ?? 50}% ${offer.image_y ?? 50}%` } : undefined} />
+            {offer.image_url && offer.image_layout !== 'atlas' ? (
+              <img className="offer-card-artwork" src={offer.image_url} alt={offer.title} loading="lazy" decoding="async" />
+            ) : (
+              <div className="offer-card-image" aria-hidden="true" style={offer.image_url ? { backgroundImage: `url(${JSON.stringify(offer.image_url)})`, backgroundSize: '400% 300%', backgroundPosition: `${offer.image_x ?? 50}% ${offer.image_y ?? 50}%` } : undefined} />
+            )}
             <div className="offer-card-copy">
               <small>0{index + 1}</small>
               <h3>{offer.title}</h3>

@@ -2,6 +2,37 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
 import { optimizeImage } from './imageOptimization.js';
+import { prepareOriginalImage } from './originalImage.js';
+
+test('original uploads keep every byte, dimensions and metadata for all accepted formats', async () => {
+  for (const [format, contentType, extension, width, height] of [
+    ['jpeg', 'image/jpeg', '.jpg', 1800, 900],
+    ['png', 'image/png', '.png', 900, 1800],
+    ['webp', 'image/webp', '.webp', 320, 320],
+    ['avif', 'image/avif', '.avif', 240, 160],
+  ] as const) {
+    const input = await sharp({ create: { width, height, channels: 4, background: '#33669980' } })
+      .toFormat(format).withMetadata({ orientation: 6 }).toBuffer();
+    const result = await prepareOriginalImage(input, contentType);
+    assert.deepEqual(result.body, input);
+    assert.equal(result.contentType, contentType);
+    assert.equal(result.extension, extension);
+    const before = await sharp(input).metadata();
+    const after = await sharp(result.body).metadata();
+    assert.equal(after.width, before.width);
+    assert.equal(after.height, before.height);
+    assert.deepEqual(after, before); // Includes orientation, colour profile and alpha.
+  }
+});
+
+test('original upload validation rejects invalid, mislabeled and oversized images', async () => {
+  const png = await sharp({ create: { width: 20, height: 10, channels: 4, background: 'red' } }).png().toBuffer();
+  await assert.rejects(prepareOriginalImage(png, 'image/jpeg'), /do not match/);
+  await assert.rejects(prepareOriginalImage(png, 'image/svg+xml'), /Unsupported/);
+  await assert.rejects(prepareOriginalImage(Buffer.from('not an image'), 'image/png'));
+  const huge = await sharp({ create: { width: 6500, height: 6500, channels: 3, background: 'white' } }).png().toBuffer();
+  await assert.rejects(prepareOriginalImage(huge, 'image/png'), /pixel limit/);
+});
 
 test('JPEG, PNG, AVIF and WebP become WebP without resizing', async () => {
   for (const format of ['jpeg', 'png', 'avif', 'webp'] as const) {
@@ -32,7 +63,7 @@ test('invalid and excessive pixel inputs are rejected', async () => {
   await assert.rejects(optimizeImage(huge), /pixel limit/);
 });
 
-test('S3 upload writes real WebP with correct extension, MIME and cache policy', async () => {
+test('S3 upload writes the original bytes with matching extension, MIME and cache policy', async () => {
   for (const [key, value] of Object.entries({ S3_ENDPOINT: 'https://storage.test', S3_BUCKET: 'test', S3_ACCESS_KEY_ID: 'test', S3_SECRET_ACCESS_KEY: 'test', S3_PUBLIC_BASE_URL: 'https://images.test', S3_PREFIX: 'test-images' })) process.env[key] = value;
   const { storage } = await import('./storage.js');
   const { uploadFileToS3, uploadFilesToS3 } = await import('./scripts/uploadFileToS3.js');
@@ -42,11 +73,18 @@ test('S3 upload writes real WebP with correct extension, MIME and cache policy',
   try {
     const buffer = await sharp({ create: { width: 30, height: 20, channels: 4, background: '#ffffff80' } }).png().toBuffer();
     const file = { buffer, mimetype: 'image/png' } as Express.Multer.File;
-    const url = await uploadFileToS3(file);
-    assert.match(url, /^https:\/\/images.test\/test-images\/.*\.webp$/);
-    assert.equal(sent[0].ContentType, 'image/webp');
-    assert.equal(sent[0].CacheControl, 'public, max-age=31536000, immutable');
-    assert.equal((await sharp(sent[0].Body).metadata()).format, 'webp');
+    for (const [format, contentType, extension] of [
+      ['jpeg', 'image/jpeg', '.jpg'], ['png', 'image/png', '.png'],
+      ['webp', 'image/webp', '.webp'], ['avif', 'image/avif', '.avif'],
+    ] as const) {
+      const original = await sharp(buffer).toFormat(format).toBuffer();
+      const url = await uploadFileToS3({ ...file, buffer: original, mimetype: contentType });
+      const command = sent.at(-1);
+      assert(url.startsWith('https://images.test/test-images/') && url.endsWith(extension));
+      assert.equal(command.ContentType, contentType);
+      assert.equal(command.CacheControl, 'public, max-age=31536000, immutable, no-transform');
+      assert.deepEqual(command.Body, original);
+    }
     sent.length = 0;
     await assert.rejects(uploadFilesToS3([file, { ...file, buffer: Buffer.from('bad') }]));
     assert.equal(sent.length, 2);
