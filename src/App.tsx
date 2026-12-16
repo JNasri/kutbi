@@ -110,8 +110,8 @@ function MarketingSite() {
         </Routes>
         </Suspense>
       </main>
-      <WhatsAppButton label={copy.whatsapp} />
-      <Footer copy={copy.footer} nav={copy.nav} brand={copy.brand} />
+      <WhatsAppButton label={copy.whatsapp} language={language} />
+      <Footer copy={copy.footer} nav={copy.nav} brand={copy.brand} language={language} />
     </div>
   );
 }

@@ -1,0 +1,122 @@
+.social-dock {
+  --edge: 1.25rem;
+  --button-size: 3.5rem;
+  --radius: 6.5rem;
+  --arc-direction: -1;
+  --safe-end: env(safe-area-inset-right);
+  position: fixed;
+  z-index: 1100;
+  inset-inline-end: max(var(--edge), var(--safe-end));
+  bottom: max(var(--edge), env(safe-area-inset-bottom));
+  width: var(--button-size);
+  height: var(--button-size);
+}
+[dir="rtl"] .social-dock {
+  --arc-direction: 1;
+  --safe-end: env(safe-area-inset-left);
+}
+/* Fade the page behind the open arc, even when it sits over a headline. */
+.social-dock::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--radius) - 4rem);
+  pointer-events: none;
+  background: color-mix(in srgb, var(--page) 55%, transparent);
+  backdrop-filter: blur(8px);
+  mask-image: radial-gradient(closest-side, #000 48%, #000d 63%, transparent);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+.social-dock[data-open="true"]::before {
+  visibility: visible;
+  opacity: 1;
+}
+.whatsapp-button,
+.social-link {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  touch-action: manipulation;
+}
+.whatsapp-button {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  background: #25d366;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.28),
+    0 0 0 6px rgba(37, 211, 102, 0.12);
+  transition: transform 0.2s ease;
+}
+.social-dock[data-open="true"] .whatsapp-button {
+  transform: translateY(-3px) scale(1.04);
+}
+.whatsapp-button svg {
+  width: 2.45rem;
+  height: 2.45rem;
+  overflow: visible;
+}
+.social-links {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+/* Keep the path from WhatsApp to every icon hoverable only while open. */
+.social-dock[data-open="true"] .social-links::before {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  width: calc(var(--radius) + var(--button-size) + 0.5rem);
+  aspect-ratio: 1;
+  border-start-start-radius: 100%;
+}
+.social-link {
+  --angle: calc((var(--step) * 27deg - 9deg) * var(--arc-direction));
+  position: absolute;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1.5px solid #fffe;
+  box-shadow: 0 3px 12px #001c1830, 0 7px 22px #001c1826;
+  opacity: 0;
+  transform: rotate(var(--angle)) translateY(0) rotate(calc(-1 * var(--angle))) scale(0.35);
+  transition: transform 0.2s ease-in, opacity 0.15s ease;
+}
+.social-dock[data-open="true"] .social-link {
+  opacity: 1;
+  transform: rotate(var(--angle)) translateY(calc(-1 * var(--radius))) rotate(calc(-1 * var(--angle))) scale(1);
+  transition: transform 0.36s cubic-bezier(0.2, 0.92, 0.32, 1.16), opacity 0.16s ease;
+  transition-delay: calc(var(--step) * 32ms);
+}
+.social-link svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  transition: transform 0.16s ease-out;
+}
+.social-link:is(:hover, :focus-visible) svg { transform: scale(1.17); }
+.social-dock a:focus-visible {
+  outline: 3px solid #efd477;
+  outline-offset: 3px;
+}
+.social-link-twitter { background: #101113; }
+.social-link-linkedin { background: #0a66c2; }
+.social-link-facebook { background: #0866ff; }
+.social-link-instagram {
+  background: radial-gradient(circle at 23% 105%, #ffda72 5%, #fb7525 28%, #e52364 52%, #b72bab 72%, #6349db 95%);
+}
+.social-link-instagram svg { width: 1.55rem; height: 1.55rem; }
+.social-link-tiktok { background: #09090b; }
+.social-link-tiktok svg { filter: drop-shadow(-1px -1px #25f4ee) drop-shadow(1px 1px #fe2c55); }
+
+@media (max-width: 700px) {
+  .social-dock { --button-size: 3.75rem; --edge: 1rem; }
+  .whatsapp-button svg { width: 2.2rem; height: 2.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .social-dock[data-open="true"] .social-link { transition-delay: 0s; }
+}
