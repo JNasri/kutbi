@@ -14,7 +14,6 @@ type HeroCopy = {
   primary: string;
   secondary: string;
   b2c: string;
-  comingSoon: string;
   scroll?: string;
 };
 
@@ -28,7 +27,7 @@ export default function Hero({
   onSelectPlannerMode: (mode: PlannerMode) => void;
 }) {
   const [backgroundReady, setBackgroundReady] = useState(false);
-  const b2cUrl = import.meta.env.VITE_B2C_PACKAGES_URL?.trim();
+  const b2cUrl = import.meta.env.VITE_B2C_PACKAGES_URL?.trim() || "https://umrah.nusuk.sa/available-packages";
   useEffect(() => {
     if (backgroundReady) return warmSite();
   }, [backgroundReady]);
@@ -71,17 +70,10 @@ export default function Hero({
               {copy.secondary}
               <LuArrowUpRight aria-hidden="true" />
             </Link>
-            {b2cUrl ? (
-              <a className="button button-b2c" href={b2cUrl} target="_blank" rel="noopener noreferrer">
-                <bdi>{copy.b2c}</bdi>
-                <LuExternalLink aria-hidden="true" />
-              </a>
-            ) : (
-              <button className="button button-b2c" type="button" disabled>
-                <bdi>{copy.b2c}</bdi>
-                <small>{copy.comingSoon}</small>
-              </button>
-            )}
+            <a className="button button-b2c" href={b2cUrl} target="_blank" rel="noopener noreferrer">
+              <bdi>{copy.b2c}</bdi>
+              <LuExternalLink aria-hidden="true" />
+            </a>
           </div>
         </div>
         <BlogCarousel language={language} />

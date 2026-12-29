@@ -435,16 +435,7 @@ a {
   color: var(--ivory);
   border-color: color-mix(in srgb, var(--gold-light) 60%, transparent);
 }
-.hero-actions .button-b2c:disabled {
-  cursor: default;
-  opacity: 1;
-}
-.hero-actions .button-b2c small {
-  color: var(--sand);
-  font-weight: 500;
-  white-space: nowrap;
-}
-.hero-actions .button-b2c:any-link:hover {
+.hero-actions .button-b2c:hover {
   background: var(--walnut);
   border-color: var(--gold-light);
 }

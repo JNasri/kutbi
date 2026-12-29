@@ -1,1 +1,0 @@
-import{i}from"./index-BOUyX9LT.js";let e,t;function o(){return e&&Date.now()-e.at<3e4?Promise.resolve(e.value):(t??(t=i("/api/catalog").then(a=>(e={value:a,at:Date.now()},a)).finally(()=>{t=void 0})),t)}export{o as g};

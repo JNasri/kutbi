@@ -22,7 +22,6 @@ export const content = {
       primary: "استكشف الباقات",
       secondary: "اصنع رحلتك بنفسك",
       b2c: "باقات الأفراد (B2C)",
-      comingSoon: "قريبًا",
       // scroll: "مرّر للاستكشاف",
     },
     about: {
@@ -496,7 +495,6 @@ export const content = {
       primary: "Explore Packages",
       secondary: "Build Your Own Trip",
       b2c: "B2C Packages",
-      comingSoon: "Coming soon",
       scroll: "Scroll to explore",
     },
     about: {
