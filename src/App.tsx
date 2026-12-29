@@ -59,7 +59,7 @@ function MarketingSite() {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
     try { window.localStorage.setItem('alkutbi-theme', theme); } catch { /* Storage may be disabled. */ }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f7f3e8' : '#03110a');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f9f6f0' : '#13261e');
   }, [theme]);
 
   useEffect(() => {

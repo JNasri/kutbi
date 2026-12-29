@@ -1,7 +1,7 @@
 .social-dock {
   --edge: 1.25rem;
   --button-size: 3.5rem;
-  --radius: 6.5rem;
+  --radius: 7.5rem;
   --arc-direction: -1;
   --safe-end: env(safe-area-inset-right);
   position: fixed;
@@ -77,12 +77,12 @@
   border-start-start-radius: 100%;
 }
 .social-link {
-  --angle: calc((var(--step) * 27deg - 9deg) * var(--arc-direction));
+  --angle: calc((var(--step) * 108deg / (var(--link-count) - 1) - 9deg) * var(--arc-direction));
   position: absolute;
   width: 2.75rem;
   height: 2.75rem;
   border: 1.5px solid #fffe;
-  box-shadow: 0 3px 12px #001c1830, 0 7px 22px #001c1826;
+  box-shadow: 0 3px 12px #30221c30, 0 7px 22px #30221c26;
   opacity: 0;
   transform: rotate(var(--angle)) translateY(0) rotate(calc(-1 * var(--angle))) scale(0.35);
   transition: transform 0.2s ease-in, opacity 0.15s ease;
@@ -100,7 +100,7 @@
 }
 .social-link:is(:hover, :focus-visible) svg { transform: scale(1.17); }
 .social-dock a:focus-visible {
-  outline: 3px solid #efd477;
+  outline: 3px solid var(--gold-light);
   outline-offset: 3px;
 }
 .social-link-twitter { background: #101113; }
@@ -110,6 +110,7 @@
   background: radial-gradient(circle at 23% 105%, #ffda72 5%, #fb7525 28%, #e52364 52%, #b72bab 72%, #6349db 95%);
 }
 .social-link-instagram svg { width: 1.55rem; height: 1.55rem; }
+.social-link-snapchat { background: #fffc00; color: #101113; }
 .social-link-tiktok { background: #09090b; }
 .social-link-tiktok svg { filter: drop-shadow(-1px -1px #25f4ee) drop-shadow(1px 1px #fe2c55); }
 

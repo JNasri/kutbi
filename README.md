@@ -58,6 +58,12 @@ Production setup: the domain must be **Proxied** (orange cloud) through Cloudfla
 
 The React frontend communicates with the Express backend through API requests. The backend reads and writes content in PostgreSQL and handles image uploads separately.
 
+## Preview published content locally
+
+Set `DEV_USE_PRODUCTION_CONTENT=true` in `.env.development.local` and run `npm run dev:web` to preview the public site at http://localhost:3000 without a database connection. Vite reads published journal entries, packages and seasonal offers from www.alkutbigroup.com. Login, admin and upload requests still require the local API.
+
+To preview edits from the local admin dashboard, set the flag to `false` and run `npm run dev` with a working local database.
+
 ## Managing content
 
 The admin sidebar has three exclusive accordion sections: Journals, Packages, and Seasonal Offers. Journals is expanded by default. Each section has view and add actions. Admin pages always use dark mode, and the language control switches between Arabic and English.

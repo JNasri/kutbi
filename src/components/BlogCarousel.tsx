@@ -96,6 +96,7 @@ export default function BlogCarousel({ language }: { language: Language }) {
       <Link className="hero-blog-link" to={destination} aria-label={title}>
         <div className="hero-blog-image" key={`${post.id}-image`}>
           <img src={post.image_url} alt={title} decoding="async" loading="eager" fetchPriority="high" />
+          <img className="hero-blog-backdrop" src={post.image_url} alt="" decoding="async" />
           <span>{language === "ar" ? "\u0645\u0646 \u0645\u062c\u0644\u062a\u0646\u0627" : "From our journal"}</span>
         </div>
         <div className="hero-blog-copy" key={`${post.id}-copy`}>

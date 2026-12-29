@@ -19,7 +19,7 @@ export default function AdminLayout() {
     document.documentElement.dataset.theme = 'dark';
     document.documentElement.style.colorScheme = 'dark';
     localStorage.setItem('alkutbi-admin-language', language);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#10271f');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#13261e');
   }, [language]);
 
   return (

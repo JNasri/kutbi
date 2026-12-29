@@ -21,6 +21,8 @@ export const content = {
       subtitle: "نعتني بكم من لحظة الوصول وحتى العودة",
       primary: "استكشف الباقات",
       secondary: "اصنع رحلتك بنفسك",
+      b2c: "باقات الأفراد (B2C)",
+      comingSoon: "قريبًا",
       // scroll: "مرّر للاستكشاف",
     },
     about: {
@@ -493,6 +495,8 @@ export const content = {
         "With Al-Kutbi Group, every detail of your trip is in trusted hands — from visa to return.",
       primary: "Explore Packages",
       secondary: "Build Your Own Trip",
+      b2c: "B2C Packages",
+      comingSoon: "Coming soon",
       scroll: "Scroll to explore",
     },
     about: {

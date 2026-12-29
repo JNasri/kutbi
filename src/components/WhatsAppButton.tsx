@@ -67,6 +67,7 @@ export default function WhatsAppButton({ label, language }: { label: string; lan
         <FaWhatsapp aria-hidden="true" focusable="false" />
       </a>
       <nav id="social-links" className="social-links" inert={!open}
+        style={{ '--link-count': networks.length } as CSSProperties}
         aria-label={socialLabel[language]}>
         {networks.map(({ id, href, Icon, ...name }, index) => (
           <a

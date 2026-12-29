@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { LuLockKeyhole } from 'react-icons/lu';
+import { LuLockKeyhole, LuMoon, LuSun } from 'react-icons/lu';
 import type { Language } from '../siteContent';
 import Logo from './Logo';
 import { Link, NavLink, useLocation } from 'react-router';
@@ -54,6 +54,7 @@ export default function Header({ language, setLanguage, theme, setTheme, copy }:
 
   const toggleLanguage = () => setLanguage(language === 'ar' ? 'en' : 'ar');
   const toggleTheme = () => setTheme(theme === 'light' ? 'dark' : 'light');
+  const ThemeIcon = theme === 'light' ? LuMoon : LuSun;
   const themeLabel = language === 'ar'
     ? (theme === 'light' ? 'تفعيل الوضع الداكن' : 'تفعيل الوضع الفاتح')
     : (theme === 'light' ? 'Enable dark mode' : 'Enable light mode');
@@ -64,7 +65,7 @@ export default function Header({ language, setLanguage, theme, setTheme, copy }:
         <span className="brand"><Logo /><span><b>{copy.brand}</b><small>{copy.brandEn}</small></span></span>
         <div className="mobile-menu-actions">
           <button className="language-switch" type="button" onClick={toggleLanguage} aria-label={copy.language}><span>{language === 'ar' ? 'EN' : 'AR'}</span></button>
-          <button className="theme-switch" type="button" onClick={toggleTheme} aria-label={themeLabel}><span className="theme-icon" aria-hidden="true">{theme === 'light' ? '◐' : '◑'}</span></button>
+          <button className="theme-switch" type="button" onClick={toggleTheme} aria-label={themeLabel}><ThemeIcon className="theme-icon" aria-hidden="true" /></button>
           <button className="close-button" type="button" onClick={() => setOpen(false)} aria-label={copy.close}>×</button>
         </div>
       </div>
@@ -108,7 +109,7 @@ export default function Header({ language, setLanguage, theme, setTheme, copy }:
           <LuLockKeyhole aria-hidden="true" focusable="false" />
           <span className="employee-portal-label">{copy.portal}</span>
         </a>
-        <button className="theme-switch" type="button" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}><span className="theme-icon" aria-hidden="true">{theme === 'light' ? '◐' : '◑'}</span></button>
+        <button className="theme-switch" type="button" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}><ThemeIcon className="theme-icon" aria-hidden="true" /></button>
         <button className="language-switch" type="button" onClick={toggleLanguage} aria-label={copy.language} title={copy.language}><span aria-hidden="true">{language === 'ar' ? 'EN' : 'AR'}</span></button>
         <button className="menu-button" type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-label={copy.menu}><span /><span /></button>
       </div>

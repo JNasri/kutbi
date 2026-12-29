@@ -3,6 +3,7 @@ import BlogCarousel from "./BlogCarousel";
 import type { Language } from "../siteContent";
 import type { PlannerMode } from "./TripPlanner";
 import { Link } from "react-router";
+import { LuArrowUpRight, LuExternalLink } from "react-icons/lu";
 import { useEffect, useState } from 'react';
 import { warmSite } from '../lib/warmSite';
 
@@ -12,6 +13,8 @@ type HeroCopy = {
   subtitle: string;
   primary: string;
   secondary: string;
+  b2c: string;
+  comingSoon: string;
   scroll?: string;
 };
 
@@ -25,6 +28,7 @@ export default function Hero({
   onSelectPlannerMode: (mode: PlannerMode) => void;
 }) {
   const [backgroundReady, setBackgroundReady] = useState(false);
+  const b2cUrl = import.meta.env.VITE_B2C_PACKAGES_URL?.trim();
   useEffect(() => {
     if (backgroundReady) return warmSite();
   }, [backgroundReady]);
@@ -57,7 +61,7 @@ export default function Hero({
               onClick={() => onSelectPlannerMode("packages")}
             >
               {copy.primary}
-              <span>↗</span>
+              <LuArrowUpRight aria-hidden="true" />
             </Link>
             <Link
               className="button button-ghost"
@@ -65,18 +69,31 @@ export default function Hero({
               onClick={() => onSelectPlannerMode("custom")}
             >
               {copy.secondary}
-              <span>↗</span>
+              <LuArrowUpRight aria-hidden="true" />
             </Link>
+            {b2cUrl ? (
+              <a className="button button-b2c" href={b2cUrl} target="_blank" rel="noopener noreferrer">
+                <bdi>{copy.b2c}</bdi>
+                <LuExternalLink aria-hidden="true" />
+              </a>
+            ) : (
+              <button className="button button-b2c" type="button" disabled>
+                <bdi>{copy.b2c}</bdi>
+                <small>{copy.comingSoon}</small>
+              </button>
+            )}
           </div>
         </div>
         <BlogCarousel language={language} />
       </div>
-      <div className="scroll-cue">
-        <span>{copy.scroll}</span>
-        <i />
-      </div>
+      {copy.scroll && (
+        <div className="scroll-cue">
+          <span>{copy.scroll}</span>
+          <i />
+        </div>
+      )}
       <div className="hero-index">
-        01 <span>/</span> 04
+        <bdi dir="ltr">01 <span>/</span> 04</bdi>
       </div>
     </section>
   );
