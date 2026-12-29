@@ -27,7 +27,7 @@ export default function Hero({
   onSelectPlannerMode: (mode: PlannerMode) => void;
 }) {
   const [backgroundReady, setBackgroundReady] = useState(false);
-  const b2cUrl = import.meta.env.VITE_B2C_PACKAGES_URL?.trim() || "https://umrah.nusuk.sa/available-packages";
+  const b2cUrl = import.meta.env.VITE_B2C_PACKAGES_URL?.trim() || "https://tinyurl.com/alkutbi";
   useEffect(() => {
     if (backgroundReady) return warmSite();
   }, [backgroundReady]);
