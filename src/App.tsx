@@ -35,8 +35,8 @@ function MarketingSite() {
     updateLanguage(value);
   }, []);
   const [theme, setTheme] = useState<Theme>(() => {
-    try { return window.localStorage.getItem('alkutbi-theme') === 'dark' ? 'dark' : 'light'; }
-    catch { return 'light'; }
+    try { return window.localStorage.getItem('alkutbi-theme') === 'light' ? 'light' : 'dark'; }
+    catch { return 'dark'; }
   });
   const location = useLocation();
   const navigate = useNavigate();

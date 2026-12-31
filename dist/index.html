@@ -1,23 +1,25 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="light" data-visitor-country="">
+<html lang="en" dir="ltr" data-theme="dark" data-visitor-country="">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f9f6f0" />
+    <meta name="theme-color" content="#13261e" />
     <link rel="icon" type="image/png" sizes="any" href="/images/favicon-64.png" />
     <link rel="shortcut icon" type="image/png" href="/images/favicon-64.png" />
     <link rel="apple-touch-icon" href="/images/favicon-64.png" />
     <script>
-      let initialTheme = 'light';
-      try { initialTheme = localStorage.getItem('alkutbi-theme') === 'dark' ? 'dark' : 'light'; } catch {}
-      document.documentElement.dataset.theme = initialTheme;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', initialTheme === 'dark' ? '#13261e' : '#f9f6f0');
+      try {
+        if (localStorage.getItem('alkutbi-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f9f6f0');
+        }
+      } catch {}
     </script>
     <meta name="description" content="مجموعة الكتبي — نبني قيمة مستدامة عبر قطاعات مترابطة وشراكات طويلة الأمد." />
     <link rel="preconnect" href="https://storage-jn.cranl.net" crossorigin />
     <link rel="preload" as="image" href="/images/hero-city.webp" imagesrcset="/images/hero-city-960.webp 960w, /images/hero-city.webp 1983w" imagesizes="100vw" fetchpriority="high" />
     <title>مجموعة الكتبي | Alkutbi Group</title>
-    <script type="module" crossorigin src="/assets/index-DEl3vKDD.js"></script>
+    <script type="module" crossorigin src="/assets/index-Dsm30PRa.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-BdEOD9eC.css">
   </head>
   <body>
